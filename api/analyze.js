@@ -31,9 +31,11 @@ export default async function handler(req, res) {
                             contents: [{
                                 parts: [{ text: prompt }]
                             }],
-                            generationConfig: {
-                                maxOutputTokens: 2048
-                            }
+                           generationConfig: {
+    temperature: 0.2,
+    maxOutputTokens: 2048,
+    responseMimeType: "application/json"
+}
                         }),
                         signal: AbortSignal.timeout(60000)
                     }
